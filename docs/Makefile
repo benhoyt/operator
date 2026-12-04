@@ -1,6 +1,6 @@
 # Minimal makefile for Sphinx documentation
 #
-# Add your customization to `Makefile` instead.
+# Add your changes to `Makefile` instead.
 
 # You can set these variables from the command line, and also
 # from the environment for the first two.

@@ -30,7 +30,7 @@ We have a team [Python style guide](https://github.com/canonical/charm-tech/blob
 ## Dependencies
 
 The Python dependencies of `ops` are kept as minimal as possible, to avoid
-bloat and to minimize conflict with the charm's dependencies. The dependencies
+bloat and to reduce conflict with the charm's dependencies. The dependencies
 are listed in [pyproject.toml](pyproject.toml) in the `project.dependencies` section.
 
 When adding a new dependency, also add it to the appropriate group in
@@ -113,7 +113,7 @@ Changes should include tests. Where reasonable, prefer to write 'Scenario' tests
 
 Harness is in maintenance mode. We only change it for security fixes, for significant bugs, and where it shares code with Scenario. If a difference between Harness and Juju or Pebble breaks a real charm's tests, open an issue that names the charm before opening a PR. If a PR only changes how Harness behaves, and doesn't have such an issue, we'll close the PR. A fix to code that Harness shares with Scenario can change Harness too; there's no need to split it to keep Harness unchanged.
 
-Scenario and Harness both simulate Juju and Pebble. When changing their behavior to more accurately simulate Juju or Pebble, cite the real behavior in the PR description. Good evidence would be a permalink to the Juju or Pebble source at a specific commit, or output from a real controller or Pebble server, or ideally both.
+Scenario and Harness both simulate Juju and Pebble. When changing how they simulate Juju or Pebble, to make the simulation more accurate, show how the real Juju or Pebble acts in the PR description. Good evidence would be a permalink to the Juju or Pebble source at a specific commit, or output from a real controller or Pebble server, or ideally both.
 
 Tests for Ops should go in the test module corresponding to the code. For example, a feature added in `ops/main.py` would go in `test/test_main.py`. However, when adding a large number of logically related tests, consider putting these in their own file, named accordingly. For example, if adding a feature `foo` in `ops/main.py`, the tests might go in `test/test_main_foo.py`.
 
@@ -189,11 +189,11 @@ The published docs at [canonical.com/juju/docs/ops](https://canonical.com/juju/d
 
 The documentation uses Canonical's [Sphinx Stack](https://github.com/canonical/sphinx-stack).
 
-Sphinx Stack provides [`docs/conf.py`](./docs/conf.py), which we've customized with project metadata (as expected). We've also added config that goes beyond the provisions of Sphinx Stack. Search for `[BEYOND SPHINX STACK]` in `docs/conf.py`.
+Sphinx Stack provides [`docs/conf.py`](./docs/conf.py), which we've adapted with project metadata (as expected). We've also added config that goes beyond the provisions of Sphinx Stack. Search for `[BEYOND SPHINX STACK]` in `docs/conf.py`.
 
 Sphinx Stack provides [`docs/Makefile`](./docs/Makefile). We've replaced the stock `$(DOCS_VENVDIR)` target by a custom version that uses uv to ensure that `ops-scenario` and `ops-tracing` are installed in the virtual environment.
 
-Keep these customizations in mind when upgrading Sphinx Stack. To upgrade Sphinx Stack, see [Update the new Sphinx Stack](https://documentation.ubuntu.com/sphinx-stack/latest/how-to/update-sphinx-stack/new-sphinx-stack/).
+Keep these changes in mind when upgrading Sphinx Stack. To upgrade Sphinx Stack, see [Update the new Sphinx Stack](https://documentation.ubuntu.com/sphinx-stack/latest/how-to/update-sphinx-stack/new-sphinx-stack/).
 
 ## Contributing docs
 
@@ -241,7 +241,7 @@ We do note when features behave differently when using different versions of Juj
 In docstrings:
 
 - Use `.. jujuadded:: x.y` to indicate that the feature is only available when using version x.y (or higher) of Juju.
-- Use `.. jujuchanged:: x.y` when the feature's behavior changed in version x.y of Juju.
+- Use `.. jujuchanged:: x.y` when the feature works differently from version x.y of Juju.
 - Use `.. jujuremoved:: x.y` when the feature was removed in version x.y of Juju.
 
 Similar directives also work in MyST Markdown. For example:
