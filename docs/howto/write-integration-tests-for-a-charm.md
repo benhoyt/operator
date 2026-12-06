@@ -71,7 +71,7 @@ When it's time to run the integration tests, you'll run them from this directory
 
 ## Prepare the `tox.ini` configuration file
 
-Check that `tox.ini` has an `integration` environment. If you initialized the charm with `charmcraft init` it should already be there. For example:
+Check that `tox.ini` has an `integration` environment. If you created the charm with `charmcraft init` it should already be there. For example:
 
 ```ini
 [testenv:integration]
@@ -147,7 +147,7 @@ For general guidance about `conftest.py`, see [conftest.py: sharing fixtures acr
 
 By convention, integration tests are kept in the charm's source tree, in a directory called `tests/integration`.
 
-If you initialized the charm with `charmcraft init`, your charm directory should already contain a  `tests/integration/test_charm.py` file. Otherwise, manually create this directory structure and a test file. You can call the test file anything you like, as long as the name starts with `test_`.
+If you created the charm with `charmcraft init`, your charm directory should already contain a  `tests/integration/test_charm.py` file. Otherwise, manually create this directory structure and a test file. You can call the test file anything you like, as long as the name starts with `test_`.
 
 (write-integration-tests-for-a-charm-split-across-modules)=
 ### Split tests across modules
@@ -372,7 +372,7 @@ See more: [`pytest | How to invoke pytest`](https://docs.pytest.org/en/7.1.x/how
 (write-integration-tests-for-a-charm-configure-jubilant-logs)=
 ## Configure Jubilant logs
 
-Jubilant emits logs during the integration tests. These logs are captured and displayed by pytest. You can configure the logging behavior in the `[tool.pytest.ini_options]` table in `pyproject.toml`.
+Jubilant emits logs during the integration tests. These logs are captured and displayed by pytest. You can configure how logging works in the `[tool.pytest.ini_options]` table in `pyproject.toml`.
 
 ### Logging levels
 
@@ -461,7 +461,7 @@ You can also configure pytest logging options on the command line.
 
 See more: [pytest | How to manage logging](https://docs.pytest.org/en/stable/how-to/logging.html)
 
-### Default behavior
+### Defaults
 
 If no logging configuration is set by `tool.pytest.ini_options` or pytest CLI arguments, pytest captures all log messages at `WARNING` level or above. You will still see messages from:
 
